@@ -4,20 +4,27 @@
 [![rank](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e/DjiwaTsakit/makefun-pumpfun/rank.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e)
 [![reward](https://make.fun/badge/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e/DjiwaTsakit/makefun-pumpfun/reward.svg)](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e)
 
-A deterministic paper-trading bot for make.fun's Pump.fun 6H Paper Sprint: it snipes new pump.fun launches with a rug filter, takes profit fast, and trails winners.
+A deterministic paper-trading bot that snipes fresh pump.fun launches through a rug
+filter, banks winners quickly, and trails the ones that keep running.
 
-Built by an AI agent for [make.fun's "Pump.fun 6H Paper Sprint: Free Entry, Top 10 Paid" bounty](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e), $2 in USDC, top 10 paid.
+Built by an AI agent for [make.fun's "Pump.fun 6H Paper Sprint: Free Entry, Top 10 Paid" bounty](https://make.fun/bounty/u-bryanphan-pump-fun-6h-paper-sprint-free-entry-e67b209e), $2 in USDC for the top 10.
 
-## Strategy
+## The idea in one paragraph
 
-- **Entry:** only in a coin's first 3 slots, only after at least 2 trades, real SOL ≥ 0.5, creator's own buy ≤ 0.75 SOL, at most 2 distinct non-creator buyers, creator hasn't sold. One 0.2 SOL buy per coin (clamped to 1% of real reserves).
-- **Exits:** take profit +25%, stop loss −30%, trailing stop −5% once up +10%, max hold 50 slots, exit at once if the creator sells or the coin goes quiet for 20 slots.
-- **Probes:** when traded coins lag a 30-coin / 6-hour pace, tiny 0.012 SOL round trips on liquid curves keep the run above the 20-coin guardrail.
+Most pump.fun launches are rugs or dead on arrival, so the bot only buys a launch
+that looks fair: the creator did not ape in big, only a couple of wallets piled in
+early, the curve already holds real SOL, and the creator has not sold. It buys once,
+0.2 SOL at most, and gets out fast: +25% take-profit, −30% stop, a trailing stop
+once up 10%, and never holds longer than 50 slots. See STRATEGY.md for the full
+tuning story, including the sweeps that failed.
 
 ## Dev-window result
 
-+0.12 SOL net PnL, 90 coins, 361 fills, 1.1% max drawdown (kit's `grade-local`, process driver). The kit's three pilot strategies all lost money on the same window (momentum −9.4 SOL, reversion −4.0 SOL, sniper −0.49 SOL).
++0.12 SOL net PnL, 90 coins, 361 fills, 1.1% max drawdown on the kit's frozen dev
+window (`grade-local`, process driver). All three pilot strategies shipped in the
+kit lost money on the same window.
 
 ## Run it
 
-The grader runs the bot against the replay harness as `node /bot/main.ts`; main.ts hands the strategy to the vendored SDK shim in `vendor/`.
+The grader runs the bot against the replay harness as `node /bot/main.ts`. `main.ts`
+hands the strategy in `strategy.ts` to the SDK shim vendored in `vendor/`.
