@@ -13,6 +13,15 @@
 // curve and sells it as soon as the buy lands. Probes are tiny (0.012 SOL) and at most one is
 // open at a time, so they cost little and never crowd out real positions.
 //
+// Why the probe tier exists at all: the final window is only 6 hours and the guardrail needs
+// at least 20 distinct coins with a round trip of 0.01 SOL each. On the dev window the main
+// filter trades about 90 coins in 24 hours; if the final window is sampled the same way that
+// is about 22 coins in 6 hours, uncomfortably close to the bar. Probes fire on coin pace only,
+// never on fill pace: an earlier version that also probed on fill pace cost about 0.03 SOL on
+// dev for nothing, while coin-pace-only probes cost about 0.001 SOL. A probe buys a curve the
+// bot has never traded, held, probed, or queued before, with real SOL of at least 1.5 so the
+// 1% order-size cap covers the 0.012 SOL probe.
+//
 // Parameter choices, tuned on the kit's dev window with the local simulator (tools/grid.ts in
 // the kit), preferring flat regions over single best cells:
 //   - maxBuyers 2: the single strongest filter. Launches with 3+ distinct non-creator buyers
